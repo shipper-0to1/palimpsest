@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --color-ink: #1a1612;
+  --color-ink-soft: #2c261f;
+  --color-parchment: #f4efe6;
+  --color-parchment-dim: #e8e0d2;
+  --color-ghost: #c4a574;
+  --color-ghost-faint: #d4c4a8;
+  --color-accent: #8b6914;
+  --color-muted: #6b5e4f;
+  --color-line: #d9cfc0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ink);
+  color: var(--color-parchment);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d342a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5a4d3e;
+}
+
+.ghost-layer {
+  pointer-events: none;
+  user-select: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-serif);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.writing-surface {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  caret-color: var(--color-ghost);
+}
+
+.writing-surface:focus {
+  outline: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out;
+}
