@@ -24,5 +24,5 @@ export function defaultTitle(text: string): string {
   const line = text.trim().split(/\n/)[0] ?? ''
   const cleaned = line.replace(/^#+\s*/, '').trim()
   if (!cleaned) return 'Untitled'
-  return cleaned.length > 48 ? cleaned.slice(0, 45) + '\u2026' : cleaned
+  return cleaned.length > 48 ? cleaned.slice(0, 45) + '…' : cleaned
 }
